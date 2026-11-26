@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Men Bottomwear</title>
+<style>
+  :root{--bg:#0f0f10;--card:#1a1a1c;--ink:#f1f1f1;--muted:#9a9a9f;--line:#2c2c30;--red:#ff4d4d;color-scheme:dark;
+    --font:"Roboto Condensed","Segoe UI",Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);color:var(--ink);font-size:15px;background:var(--bg)}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  header .wrap{height:68px;display:flex;align-items:center;gap:28px}
+  .logo{font-weight:800;color:var(--red);border:2px solid var(--red);border-radius:10px;padding:6px 10px;line-height:1}
+  nav{display:flex;gap:22px;flex:1}
+  nav a{font-weight:700;font-size:17px;padding:4px 0;border-bottom:3px solid transparent}
+  nav a.active{border-color:var(--red)}
+  .search{width:260px;height:38px;border:1px solid #3a3a3f;border-radius:20px;padding:0 14px;font:inherit;background:var(--bg);color:var(--ink)}
+
+  /* Category tiles */
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:24px 0 8px}
+  .tile{position:relative;height:150px;border-radius:12px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:16px}
+  .tile b{font-size:24px;display:block}
+  .tile small{opacity:.85}
+  .tile.on{outline:3px solid var(--red);outline-offset:2px}
+
+  /* Title bar */
+  .bar{position:sticky;top:68px;z-index:9;background:var(--bg);padding:14px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  .bar h1{font-size:18px;margin-right:auto}
+  .bar h1 span{font-weight:400;color:var(--muted);font-size:15px;margin-left:6px}
+
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:22px 0 50px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .img{position:relative;aspect-ratio:4/3.4}
+  .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .fit{position:absolute;top:14px;left:14px;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.5);padding:3px 8px;border-radius:12px}
+  .wish{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font-size:17px;cursor:pointer}
+  .info{padding:14px 16px 16px;display:flex;align-items:center;gap:10px}
+  .info div{flex:1}
+  .info h4{font-size:16px}
+  .info p{color:var(--muted);margin-top:3px}
+  .price{font-weight:700;font-size:17px;text-align:right}
+  .price s{display:block;color:var(--muted);font-weight:400;font-size:13px}
+  .add{margin:0 16px 16px;width:calc(100% - 32px);height:40px;border:1px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);font-size:15px;cursor:pointer}
+  .add:hover{background:var(--ink);color:#111}
+
+  @media(max-width:900px){.grid,.tiles{grid-template-columns:repeat(2,1fr)}.search{display:none}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}.tiles{grid-template-columns:1fr;gap:10px}.tile{height:90px}nav{gap:14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">The Bottom Hub</a>
+    <nav><a class="active" href="#">MEN</a>
+    <input class="search" placeholder="What are you looking for?">
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="tiles">
+    <a class="tile" href="#pants"   data-cat="Pants"   style="background:linear-gradient(135deg,#5c6b3a,#2b3320)"><div><b>Pants</b><small id="n-Pants"></small></div></a>
+    <a class="tile" href="#jeans"   data-cat="Jeans"   style="background:linear-gradient(135deg,#3b5f8f,#16263f)"><div><b>Jeans</b><small id="n-Jeans"></small></div></a>
+    <a class="tile" href="#joggers" data-cat="Joggers" style="background:linear-gradient(135deg,#6a6a6a,#1c1c1c)"><div><b>Joggers</b><small id="n-Joggers"></small></div></a>
+  </section>
+
+  <div class="bar">
+    <h1><span style="margin:0;font-size:18px;color:var(--ink)" id="title">Men Bottomwear</span><span id="total"></span></h1>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+  // Edit or add products here. Paste your image link inside img:"" (leave empty to show the colour).
+  const products = [
+    {name:"Cargo Pants: Olive",         cat:"Pants",   type:"Relaxed Fit Cargo",  price:1499, mrp:1999, fit:"Relaxed fit", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOE571M9fJW-0WlNvknYk-91AqdboL2EAtZ-ohOC_o7Q&s=10", bg:"#5c6b3a"},
+    {name:"Straight Fit: Charcoal",     cat:"Jeans",   type:"Straight Fit Jeans", price:1399, mrp:1799, fit:"Straight fit", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6fva-Yq4UeN4km3EeAbHHJLkPthaD9iWK0RJ1Xs4HHA&s=10", bg:"#3a3d44"},
+    {name:"Solids: Black",              cat:"Joggers", type:"Cotton Joggers",     price:999,  mrp:1299, fit:"Jogger fit", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdlgHkpU1mL4uyiR_CNISakYYMo8YnTPT2Uqj9L7EduQ&s=10", bg:"#111"},
+    {name:"Baggy Fit: Light Wash",      cat:"Jeans",   type:"Baggy Jeans",        price:1599, mrp:2099, fit:"Baggy fit", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2gEfJDQR8cNPx_Nw617W5hKrNPrnQkYmtfFJxvCSsnw&s=10", bg:"#8fb0d4"},
+    {name:"Formal Trousers: Navy",      cat:"Pants",   type:"Slim Fit Trousers",  price:1299, mrp:1699, fit:"Slim fit", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlQbCiH_ukNuh3CTZdY0_AZqxzto3yZYOkZiZzcO82pQ&s=10", bg:"#1c2b4f"},
+    {name:"Heavy Fleece: Grey Melange", cat:"Joggers", type:"Fleece Joggers",     price:1199, mrp:1499, fit:"Jogger fit", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSl0kTU0pNA5qL-KOMLzn3S_7eiaXjnWA-CB_KYLyGpvw&s=10", bg:"#8a8a8a"},
+    {name:"Parachute Pants: Beige",     cat:"Pants",   type:"Parachute Pants",    price:1699, mrp:2199, fit:"Oversized", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_Cgl3p-quAhJY2lozHihC5M-vszygHn0Dbfht0BYMvQ&s", bg:"#d2c4a4"},
+    {name:"Skinny Fit: Indigo",         cat:"Jeans",   type:"Skinny Fit Jeans",   price:1299, mrp:1699, fit:"Skinny fit", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXjRch2t4zz3UomkqU0sFgLSRZk9rTxmr-uA3K6Lzp1Q&s=10", bg:"#27406b"},
+    {name:"Track Joggers: Navy",        cat:"Joggers", type:"Track Joggers",      price:1099, mrp:1399, fit:"Jogger fit", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROcIy5IwwHNzjJdW0v7mk534noudYgbQLWFmJ6WcbWqg&s=10", bg:"#1a2548"}
+  ];
+  let cat = "All";
+  const $ = s => document.querySelector(s);
+
+  function render(){
+    const list = products.filter(p => cat === "All" || p.cat === cat);
+    $("#grid").innerHTML = list.map(p => `
+      <article class="card">
+        <div class="img" style="background:linear-gradient(${p.bg},${p.bg}bb)">
+          ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : ""}
+          <span class="fit">${p.fit}</span><button class="wish" aria-label="Wishlist">♡</button>
+        </div>
+        <div class="info"><div><h4>${p.name}</h4><p>${p.type}</p></div>
+          <div class="price">₹ ${p.price}<s>₹ ${p.mrp}</s></div></div>
+        <button class="add">Add to cart</button>
+      </article>`).join("");
+    $("#total").textContent = `- ${list.length} items`;
+    $("#title").textContent = cat === "All" ? "Men Bottomwear" : "Men " + cat;
+    document.querySelectorAll(".tile").forEach(t => t.classList.toggle("on", t.dataset.cat === cat));
+  }
+  ["Pants","Jeans","Joggers"].forEach(c => $("#n-"+c).textContent = products.filter(p => p.cat === c).length + " styles");
+
+  function fromHash(){
+    cat = {pants:"Pants", jeans:"Jeans", joggers:"Joggers"}[location.hash.slice(1).toLowerCase()] || "All";
+    render();
+  }
+  addEventListener("hashchange", fromHash);
+  $("#grid").addEventListener("click", e => {
+    if(e.target.classList.contains("wish")) e.target.textContent = e.target.textContent === "♡" ? "♥" : "♡";
+  });
+  fromHash();
+</script>
+</body>
+</html>
